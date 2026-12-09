@@ -2,6 +2,14 @@
 import sys
 import random
 
+DEBUG_FLAG = False
+
+#Debug Flag
+if sys.argv.count("-debug") >= 1:
+    DEBUG_FLAG = True
+
+
+
 #input values
 #TODO: Modify the input code so that it can read from files, as well as from user input
 scrambleArr = input("Please input an string of number to scramble: ")
@@ -14,8 +22,9 @@ if scrambleSize <= 1:
     sys.exit(1)
 
 #TEST
-for x in scrambleArr:
-    print(x)
+if DEBUG_FLAG:
+    for x in scrambleArr:
+        print(x)
 
 #Find amount of times we shuffle
 deckShuffle = input("Please input the amount of times we will scramble this deck: ")
@@ -46,16 +55,17 @@ while deckShuffle > 0:
         deckB.insert(j, scrambleArr.pop())
 
     #TEST
-    print("Deck A:")
-    for x in deckA:
-        print(x)
-    print()
+    if DEBUG_FLAG:
+        print("Deck A:")
+        for x in deckA:
+            print(x)
+        print()
 
-    #TEST
-    print("Deck B:")
-    for x in deckB:
-        print(x)
-    print()
+        #TEST
+        print("Deck B:")
+        for x in deckB:
+            print(x)
+        print()
 
     
 
@@ -68,18 +78,20 @@ while deckShuffle > 0:
             tempArr.insert(i, deckB.pop())
 
     #TEST:
-    print("Scramble Complete:")
-    for x in tempArr:
-        print(x)
-    print()
+    if DEBUG_FLAG:
+        print("Scramble Complete:")
+        for x in tempArr:
+            print(x)
+        print()
     scrambleArr = tempArr
     deckShuffle = deckShuffle - 1
 
 #TEST
 print("Final Output:")
 for x in scrambleArr:
-    print(x)
-    
+    print(x, end=" ")
+print()
+
 
     
     
