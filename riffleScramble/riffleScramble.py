@@ -2,6 +2,7 @@
 import sys
 import random
 
+
 DEBUG_FLAG = False
 
 #Debug Flag
@@ -11,8 +12,16 @@ if sys.argv.count("-debug") >= 1:
 
 
 #input values
-#TODO: Modify the input code so that it can read from files, as well as from user input
-scrambleArr = input("Please input an string of number to scramble: ")
+scrambleArr = input("Please input an string of numbers or path to deck file to scramble: ")
+try:
+    tempF = open(scrambleArr, "r")
+    scrambleArr = tempF.read()
+    tempF.close()
+except FileNotFoundError:
+    if DEBUG_FLAG:
+        print("FILE NOT FOUND, TREATING INPUT AS A DATA STRING")
+
+#TODO?: place check to see if data is null
 scrambleArr = scrambleArr.split()
 scrambleArr = list(map(int, scrambleArr))
 scrambleSize = len(scrambleArr)
@@ -24,7 +33,8 @@ if scrambleSize <= 1:
 #TEST
 if DEBUG_FLAG:
     for x in scrambleArr:
-        print(x)
+        print(x, end=" ")
+    print()
 
 #Find amount of times we shuffle
 deckShuffle = input("Please input the amount of times we will scramble this deck: ")
@@ -58,13 +68,13 @@ while deckShuffle > 0:
     if DEBUG_FLAG:
         print("Deck A:")
         for x in deckA:
-            print(x)
+            print(x, end=" ")
         print()
 
         #TEST
         print("Deck B:")
         for x in deckB:
-            print(x)
+            print(x, end=" ")
         print()
 
     
@@ -81,7 +91,7 @@ while deckShuffle > 0:
     if DEBUG_FLAG:
         print("Scramble Complete:")
         for x in tempArr:
-            print(x)
+            print(x, end=" ")
         print()
     scrambleArr = tempArr
     deckShuffle = deckShuffle - 1
