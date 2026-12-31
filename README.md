@@ -1,1 +1,1 @@
-A bunch of programs I made for fun and whimsy
+A bunch of programs I made for fun, whimsy, or to try new things
